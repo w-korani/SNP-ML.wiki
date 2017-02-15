@@ -18,7 +18,9 @@ Usage:
 SNP-MLer [options] -iTP tp.vcf -iFP FP_-fp.vcf -o output_trainer
 Arguments:
 -iTP: a vcf file containing the true SNPs.
+
 -iFP: a vcf file containing the false SNPs.
+
 -o: A name of the trainer, the trainer will be saved using this name in the db folder. 
 
 Options:

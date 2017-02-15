@@ -1,7 +1,13 @@
 SNP-ML
 
-Machine learning tools from improving SNP calling in polyploid organisms. The application could recognize more than 90% of true SNPs of simulating data of tetra-, hexa- and octo-ploids, and more than 80 % of real data of peanut. 
+Machine learning tools from improving SNP calling in polyploid organisms. 
+
+The application could recognize more than 90% of true SNPs of simulating data of tetra-, hexa- and octo-ploids, and more than 80 % of real data of peanut. 
+
+
 SNP-ML contains two tool:
+
+
 1.	SNP-MLer (pronounced snip miller): is a tool for training the data to prepare a predictor for new sets. SNP-ML contains database of some species. If the user needs to use different data sets, this tool is usefull.
 2.	SNP-ML (pronounced snip mill): is a tool for prediction the true SNPs. The user can apply the output vcf file of SNP calling using any pipeline (ex. Samtool mpileup) to a suitable database using this tool. The outputs are a vcf file containing only the true SNPs and csv file containing the output score of the trainer. 
 SNP-MLer:

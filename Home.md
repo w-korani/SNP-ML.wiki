@@ -12,9 +12,7 @@ SNP-ML contains two tool:
 2.	SNP-ML (pronounced snip mill): is a tool for prediction the true SNPs. The user can apply the output vcf file of SNP calling using any pipeline (ex. Samtool mpileup) to a suitable database using this tool. The outputs are a vcf file containing only the true SNPs and csv file containing the output score of the trainer. 
 
 
-SNP-MLer:
-
-Usage: 
+SNP-MLer Usage: 
 
 SNP-MLer [options] -iTP tp.vcf -iFP FP_-fp.vcf -o output_trainer
 
@@ -36,9 +34,7 @@ The –skip and –custom arguments are written in a comma delimited string for 
 -add_new1, -add_new2: two csv files containing new attributes that user wants to include, the file should be csv without header or row names.
 
 
-SNP-ML:
-
-Usage: 
+SNP-ML Usage: 
 SNP-ML [options] –I input.vcf –iM trainer -o outputs
 
 Arguments:

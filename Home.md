@@ -1,20 +1,33 @@
-Welcome to the SNP-ML wiki!
-# SNP-ML is A machine learning dependent tool for SNP calling in polyploidy organisms
-# this program requirs the following packages:
-* numpy-1.11.0 (SciPy.org)
-*   scipy-0.17.1 (SciPy.org)
-*   pandas-0.18.1 (pandas.pydata.org)
-*   python-dateutil-2.0 (pypi.python.org)
-*   pytz-2016.4 (pypi.python.org)
-*   scikit-learn-0.17.1 (scikit-learn.org) 
-*   pyrenn 0.1 (pyrenn.readthedocs.io)
+SNP-ML
+Machine learning tools from improving SNP calling in polyploid organisms. The application could recognize more than 90% of true SNPs of simulating data of tetra-, hexa- and octo-ploids, and more than 80 % of real data of peanut. 
+SNP-ML contains two tool:
+1.	SNP-MLer (pronounced snip miller): is a tool for training the data to prepare a predictor for new sets. SNP-ML contains database of some species. If the user needs to use different data sets, this tool is usefull.
+2.	SNP-ML (pronounced snip mill): is a tool for prediction the true SNPs. The user can apply the output vcf file of SNP calling using any pipeline (ex. Samtool mpileup) to a suitable database using this tool. The outputs are a vcf file containing only the true SNPs and csv file containing the output score of the trainer. 
+SNP-MLer:
+Usage: 
+SNP-MLer [options] -iTP tp.vcf -iFP FP_-fp.vcf -o output_trainer
+Arguments:
+-iTP: a vcf file containing the true SNPs.
+-iFP: a vcf file containing the false SNPs.
+-o: A name of the trainer, the trainer will be saved using this name in the db folder. 
+Options:
+-skip: allowing skipping attributes.
+-custom: disabling all attributes and allowing to select desired ones.
+The –skip and –custom arguments are written in a comma delimited string for the following attributes (lg,n1,n2,mq,af1,qual,lg,n1n2), the description of these attributes are in the publication.
+-m: enabling the tree-bagging trainer.
+-add_new1, -add_new2: two csv files containing new attributes that user wants to include, the file should be csv without header or row names.
 
-# SNP-ML.tar.gz can be downoloaded and extracted (tar -zxvf SNP-ML.tar.gz) in advance, then if the user does not have the required packages, dependencies can be downloaded (DEPaa:DEPaj), merged (cat DEPa* > dependencies.tar.gz) and extracted (tar -zxvf dependencies.tar.gz), it will create a folder called "dependencies" inside SNP-ML folder, the contents can be installed by running dep.sh file.
-# the program takes vcf file as input, the input file can be SWEEP output or the output of calling SNPs by samtools mpileup, in case of using samtools/bcftools, the user should use -m option (not -c) when he/she calls SNPs, EXAMPLE:
-1. samtools faidx refernce.fa
-2.   samtools mpileup -g -f refernce.fa genotype1.bam genotype2.bam genotype3.bam > output.bcf
-3.   bcftools call -vc -V indels output.bcf > output_snps.bcf
-4.   bcftools convert output_snps.bcf -o output_snps_input4snpml.vcf
-
-# the program was tested and works fine with samtools 1.2 and bcftools 1.2.1
-# help file containing the information for running the program can be retrieve by typing SNP-ML -h
+SNP-ML:
+Usage: 
+SNP-ML [options] –I input.vcf –iM trainer -o outputs
+Arguments:
+-i: a vcf file containing the SNPs for evaluation.
+-iM: a string of the name of the trainer, it will be uploaded from db folder.
+-o: The name of vcf and csv output files
+Options:
+-skip: allowing skipping attributes.
+-custom: disabling all attributes and allowing to select desired ones.
+The –skip and –custom arguments are written in a comma delimited string for the following attributes (lg,n1,n2,mq,af1,qual,lg,n1n2), the description of these attributes are in the publication.
+-m: enabling the tree-bagging trainer.
+-c: a cut-off for the neural network prediction (default 0.5)
+ -add_new2 a csv file containing new attributes that user wants to include, the file should be csv without header or row names. NOTE: NUMBER OF TRAITS IN THE SNP-ML SHOULD BE THE SAME AS IN SNP-MLER. IF YOU SKIP, CUSTOM OR ADDED NEW PARAMTERS IN THE SNP-MLER, YOU HAVE TO USE THE SAME SETTINGS WITH SNP-ML.

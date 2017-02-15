@@ -36,7 +36,7 @@ The –skip and –custom arguments are written in a comma delimited string for 
 
 **SNP-ML Usage: **
 
-SNP-ML [options] –I input.vcf –iM trainer -o outputs
+SNP-ML [options] –i input.vcf –iM trainer -o outputs
 
 Arguments:
 -i: a vcf file containing the SNPs for evaluation.
